@@ -12,10 +12,19 @@ A small Windows app that maps keyboard keys to a virtual Xbox controller.
 2. `pip install -r requirements.txt` (the first vgamepad install prompts for the ViGEmBus driver; accept it)
 3. `python missymapper.py`
 
+## Run without building (as administrator)
+Double-click `run.bat`. It installs requirements, asks for administrator rights and starts the app. Useful if antivirus blocks the exe or the game needs admin.
+
 ## Build an .exe
-Double-click `build.bat`. The result is `dist\MissyMapper.exe`. run.bat is an alternative for people who have a stingy antivirus (Asks for administrator rights and installs the requirements)
+Double-click `build.bat`. The result is `dist\MissyMapper.exe`.
+
+## Icon
+The app icon is `missy.ico` (a photo of Missy). Replace that file with another .ico to change it, then rebuild.
 
 ## Notes
 - Windows only
 - If a game runs as administrator, run this app as administrator too
 - Triggers and sticks are all-or-nothing (not analog)
+
+## Problems?
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues and fixes.

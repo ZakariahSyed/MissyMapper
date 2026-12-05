@@ -12,12 +12,21 @@ Run:
 import json
 import os
 import queue
+import sys
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 import keyboard
 import vgamepad as vg
+
+
+
+def resource_path(name):
+    """Find a bundled file whether running from source or as a built .exe."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, name)
+
 
 CONFIG_FILE = os.path.join(os.path.expanduser("~"), ".missymapper.json")
 B = vg.XUSB_BUTTON
@@ -182,6 +191,10 @@ class App:
 
         self.root = tk.Tk()
         self.root.title("MissyMapper")
+        try:
+            self.root.iconbitmap(resource_path("missy.ico"))
+        except Exception:
+            pass  # app still works without the icon
         self.root.geometry("380x560")
         self.root.protocol("WM_DELETE_WINDOW", self.quit)
 
