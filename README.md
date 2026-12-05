@@ -13,7 +13,7 @@ A small Windows app that maps keyboard keys to a virtual Xbox controller.
 3. `python missymapper.py`
 
 ## Build an .exe
-Double-click `build.bat`. The result is `dist\MissyMapper.exe`.
+Double-click `build.bat`. The result is `dist\MissyMapper.exe`. run.bat is an alternative for people who have a stingy antivirus (Asks for administrator rights and installs the requirements)
 
 ## Notes
 - Windows only
