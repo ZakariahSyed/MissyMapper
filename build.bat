@@ -7,7 +7,7 @@ cd /d "%~dp0"
 python -m pip install -r requirements.txt pyinstaller
 if errorlevel 1 goto fail
 
-python -m PyInstaller --onefile --noconsole --collect-all vgamepad --icon missy.ico --add-data "missy.ico;." --name MissyMapper missymapper.py
+python -m PyInstaller --onefile --noconsole --collect-all vgamepad --icon missy.ico --add-data "missy.ico;." --add-data "missy_logo.png;." --name MissyMapper missymapper.py
 if errorlevel 1 goto fail
 
 echo.

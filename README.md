@@ -19,7 +19,7 @@ Double-click `run.bat`. It installs requirements, asks for administrator rights 
 Double-click `build.bat`. The result is `dist\MissyMapper.exe`.
 
 ## Icon
-The app icon is `missy.ico` (a photo of Missy). Replace that file with another .ico to change it, then rebuild.
+The app icon is `missy.ico` and the picture shown in the window is `missy_logo.png` (both are Missy). Replace those files to change them, then rebuild. Keep both in the same folder as `build.bat`.
 
 ## Notes
 - Windows only

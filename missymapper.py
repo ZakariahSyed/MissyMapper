@@ -195,8 +195,24 @@ class App:
             self.root.iconbitmap(resource_path("missy.ico"))
         except Exception:
             pass  # app still works without the icon
-        self.root.geometry("380x560")
+        self.root.geometry("380x700")
+        self.root.minsize(380, 620)
         self.root.protocol("WM_DELETE_WINDOW", self.quit)
+
+        # --- Logo header: Missy's photo with the MissyMapper wordmark under it ---
+        header = ttk.Frame(self.root, padding=(10, 10, 10, 0))
+        header.pack(fill="x")
+        try:
+            self.logo_img = tk.PhotoImage(file=resource_path("missy_logo.png"))
+            tk.Label(header, image=self.logo_img).pack()
+        except Exception:
+            pass  # app still works without the picture
+        wordmark = ttk.Frame(header)
+        wordmark.pack(pady=(2, 0))
+        tk.Label(wordmark, text="Missy", font=("Segoe UI", 24, "bold"),
+                 fg="#c9722b").pack(side="left")
+        tk.Label(wordmark, text="Mapper", font=("Segoe UI", 24, "bold"),
+                 fg="#3a3a3a").pack(side="left")
 
         top = ttk.Frame(self.root, padding=10)
         top.pack(fill="x")
@@ -214,7 +230,7 @@ class App:
         ttk.Button(row, text="Change on/off key",
                    command=self.change_toggle).pack(side="right")
 
-        self.tree = ttk.Treeview(self.root, columns=("key",), height=18)
+        self.tree = ttk.Treeview(self.root, columns=("key",), height=16)
         self.tree.heading("#0", text="Xbox control")
         self.tree.heading("key", text="Keyboard key")
         self.tree.column("#0", width=230)
